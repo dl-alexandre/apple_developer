@@ -40,8 +40,7 @@ defmodule AppleDeveloper.Token do
       }
 
       try do
-        jwk = Config.private_key_pem!(config) |> JOSE.JWK.from_pem()
-        {_, compact} = JOSE.JWT.sign(jwk, header, claims) |> JOSE.JWS.compact()
+        compact = sign_locally(config, header, claims)
         {:ok, compact}
       rescue
         e -> {:error, {:token_generation_failed, Exception.message(e)}}
@@ -73,4 +72,10 @@ defmodule AppleDeveloper.Token do
   defp require_field(nil, name), do: {:error, {:missing_config, name}}
   defp require_field("", name), do: {:error, {:missing_config, name}}
   defp require_field(value, _), do: {:ok, value}
+
+  defp sign_locally(config, header, claims) do
+    jwk = Config.private_key_pem!(config) |> JOSE.JWK.from_pem()
+    {_, compact} = JOSE.JWT.sign(jwk, header, claims) |> JOSE.JWS.compact()
+    compact
+  end
 end
