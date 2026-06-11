@@ -72,6 +72,20 @@ defmodule AppleDeveloper.TokenTest do
 
       assert {:error, {:missing_config, _}} = Token.generate_jwt(opts)
     end
+
+    test "returns error tuple for malformed PEM", %{opts: opts} do
+      opts = Keyword.put(opts, :private_key, "not a pem")
+      assert {:error, {:token_generation_failed, _}} = Token.generate_jwt(opts)
+    end
+
+    test "returns error tuple for missing key file", %{opts: opts} do
+      opts =
+        opts
+        |> Keyword.put(:private_key, nil)
+        |> Keyword.put(:private_key_path, "/nonexistent/key.p8")
+
+      assert {:error, {:token_generation_failed, _}} = Token.generate_jwt(opts)
+    end
   end
 
   describe "access_token/1" do

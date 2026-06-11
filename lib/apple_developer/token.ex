@@ -43,7 +43,8 @@ defmodule AppleDeveloper.Token do
         compact = sign_locally(config, header, claims)
         {:ok, compact}
       rescue
-        e -> {:error, {:token_generation_failed, Exception.message(e)}}
+        e in [ArgumentError, ErlangError, File.Error, MatchError] ->
+          {:error, {:token_generation_failed, Exception.message(e)}}
       end
     end
   end

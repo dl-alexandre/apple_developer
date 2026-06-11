@@ -89,9 +89,19 @@ defmodule AppleDeveloper do
 
       AppleDeveloper.create_certificate(:ios_development, csr_content)
   """
+  @certificate_types [
+    :ios_development,
+    :ios_distribution,
+    :mac_app_distribution,
+    :mac_installer_distribution,
+    :mac_app_development,
+    :developer_id_kext,
+    :developer_id_application
+  ]
+
   @spec create_certificate(atom(), String.t(), opts) :: response
   def create_certificate(certificate_type, csr_content, opts \\ [])
-      when is_atom(certificate_type) and is_binary(csr_content) do
+      when certificate_type in @certificate_types and is_binary(csr_content) do
     type_string = certificate_type |> Atom.to_string() |> String.upcase()
 
     body = %{

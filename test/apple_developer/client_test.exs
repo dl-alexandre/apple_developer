@@ -19,7 +19,8 @@ defmodule AppleDeveloper.ClientTest do
         issuer_id: "TEST-ISSUER-123",
         key_id: "TEST-KEY-456",
         private_key: private_key,
-        base_url: "http://localhost:#{bypass.port}"
+        base_url: "http://localhost:#{bypass.port}",
+        req_options: [retry: false]
       ]
     )
 

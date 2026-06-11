@@ -17,7 +17,7 @@ Add to your `mix.exs`:
 ```elixir
 defp deps do
   [
-    {:apple_developer, "~> 0.1.0"}
+    {:apple_developer, "~> 0.3.0"}
   ]
 end
 ```
