@@ -19,7 +19,7 @@ Add to your `mix.exs`:
 ```elixir
 defp deps do
   [
-    {:apple_developer, "~> 0.3.1"}
+    {:apple_developer, "~> 0.4.0"}
   ]
 end
 ```
@@ -64,7 +64,7 @@ Every public function accepts per-call overrides.
 {:ok, profiles} = AppleDeveloper.list_profiles(filter_profile_state: "ACTIVE")
 ```
 
-## App Store and TestFlight builds (unreleased)
+## App Store and TestFlight builds
 
 Use the App Store Connect app ID to find the live iOS version, then use the
 returned version resource ID to look up its build.

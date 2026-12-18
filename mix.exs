@@ -1,7 +1,7 @@
 defmodule AppleDeveloper.MixProject do
   use Mix.Project
 
-  @version "0.3.1"
+  @version "0.4.0"
   @source_url "https://github.com/dl-alexandre/apple_developer"
 
   def project do
@@ -44,7 +44,7 @@ defmodule AppleDeveloper.MixProject do
   end
 
   defp description do
-    "Elixir client for the Apple Developer API (certificates, profiles, devices, teams)."
+    "Elixir client for App Store Connect, including provisioning, App Store versions and TestFlight builds."
   end
 
   defp package do

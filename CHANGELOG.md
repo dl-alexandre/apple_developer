@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-18)
 
 ### Added
 
-- List App Store versions, fetch a version's build, and list builds assigned to a TestFlight beta group.
+- List an app's App Store versions with `AppleDeveloper.list_app_store_versions/2`.
+- Fetch the build for a version with `AppleDeveloper.get_app_store_version_build/2`.
+- List builds assigned to a TestFlight group with `AppleDeveloper.list_beta_group_builds/2`.
 
 ## 0.3.1 (2026-12-18)
 
