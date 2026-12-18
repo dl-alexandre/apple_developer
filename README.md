@@ -9,6 +9,8 @@ It covers the provisioning and App Store Connect surfaces that are most useful i
 - provisioning profiles
 - bundle IDs
 - apps
+- App Store versions and builds
+- TestFlight beta group builds
 
 ## Installation
 
@@ -61,6 +63,28 @@ Every public function accepts per-call overrides.
 # Profiles
 {:ok, profiles} = AppleDeveloper.list_profiles(filter_profile_state: "ACTIVE")
 ```
+
+## App Store and TestFlight builds (unreleased)
+
+Use the App Store Connect app ID to find the live iOS version, then use the
+returned version resource ID to look up its build.
+
+```elixir
+with {:ok, %{"data" => [%{"id" => version_id}]}} <-
+       AppleDeveloper.list_app_store_versions(app_id,
+         "filter[platform]": "IOS",
+         "filter[appVersionState]": "READY_FOR_DISTRIBUTION",
+         limit: 1
+       ) do
+  AppleDeveloper.get_app_store_version_build(version_id)
+end
+
+AppleDeveloper.list_beta_group_builds(beta_group_id, limit: 200)
+```
+
+Both list calls return one page. When `links.next` is present, pass its
+`cursor` value to the next call. For TestFlight, check each build's processing
+state and expiration before reporting it as available to testers.
 
 ## Common Operations
 

@@ -6,7 +6,7 @@ defmodule AppleDeveloper do
   - Certificates (development, distribution, push notification)
   - Provisioning profiles
   - Devices (UDID management)
-  - App Store Connect apps and builds
+  - App Store Connect apps, App Store versions, and TestFlight builds
 
   The public surface is intentionally small:
 
@@ -417,6 +417,44 @@ defmodule AppleDeveloper do
   def get_app(app_id, opts \\ []) when is_binary(app_id) do
     Client.get("/v1/apps/#{app_id}", opts)
   end
+
+  @doc """
+  Lists one page of [App Store versions](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apps-_id_-appstoreversions)
+  for an app. Pass Apple's query parameter names in `opts`.
+
+      AppleDeveloper.list_app_store_versions(app_id,
+        "filter[platform]": "IOS",
+        "filter[appVersionState]": "READY_FOR_DISTRIBUTION",
+        limit: 1
+      )
+  """
+  @spec list_app_store_versions(String.t(), opts) :: response
+  def list_app_store_versions(app_id, opts \\ []) when is_binary(app_id) do
+    Client.get("/v1/apps/#{path_segment(app_id)}/appStoreVersions", opts)
+  end
+
+  @doc """
+  Gets the [build](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-build)
+  associated with an App Store version. Use the version resource's `id` returned
+  by `list_app_store_versions/2`.
+  """
+  @spec get_app_store_version_build(String.t(), opts) :: response
+  def get_app_store_version_build(version_id, opts \\ []) when is_binary(version_id) do
+    Client.get("/v1/appStoreVersions/#{path_segment(version_id)}/build", opts)
+  end
+
+  @doc """
+  Lists one page of [builds assigned to a TestFlight beta group](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betagroups-_id_-builds).
+
+  The response preserves Apple's `data` and pagination links. Pass `:limit`
+  and the `:cursor` from the next page URL to request another page.
+  """
+  @spec list_beta_group_builds(String.t(), opts) :: response
+  def list_beta_group_builds(group_id, opts \\ []) when is_binary(group_id) do
+    Client.get("/v1/betaGroups/#{path_segment(group_id)}/builds", opts)
+  end
+
+  defp path_segment(id), do: URI.encode(id, &URI.char_unreserved?/1)
 
   # Users & Teams
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- List App Store versions, fetch a version's build, and list builds assigned to a TestFlight beta group.
+
 ## 0.3.1 (2026-12-18)
 
 ### Security
